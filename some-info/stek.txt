@@ -1,0 +1,21 @@
+Компонент
+Технология
+Обоснование
+Backend
+Python 3.9+, FastAPI
+Высокая скорость, асинхронность, твой опыт
+CV Models
+YOLOv8-seg, MediaPipe
+Баланс скорости/точности, работа на CPU/GPU
+Mobile
+Unity 2022 + AR Foundation
+Кроссплатформенность (iOS/Android)
+Web (Reserve)
+React + TensorFlow.js
+Быстрый прототип без компиляции
+Deployment
+Docker, Nginx
+Контейнеризация для диплома и продакшена
+ML Ops
+ONNX Runtime
+Ускорение инференса на сервере

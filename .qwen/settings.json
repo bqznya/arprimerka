@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(venv\\scripts\\activate)",
+      "Bash(pip install *)",
+      "Bash(timeout *)",
+      "Bash(curl *)",
+      "Bash(venv\\scripts\\python.exe *)",
+      "Bash(mkdir *)",
+      "Bash(start *)",
+      "Bash(git init)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ]
+  },
+  "$version": 3
+}

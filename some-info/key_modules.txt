@@ -1,0 +1,15 @@
+🔑 Ключевые модули (Детали реализации)
+
+Модуль компьютерного зрения (backend/app/services/inference.py)
+Отвечает за "понимание" изображения.
+Модуль геометрии (backend/app/services/warp.py)
+Отвечает за то, чтобы вышивка легла по форме тела.
+Вход: Изображение вышивки (PNG), Координаты ROI (4 точки).
+Процесс: cv2.getPerspectiveTransform + cv2.warpPerspective.
+Улучшение: Thin-Plate Spline для учета изгибов ткани.
+Модуль рендеринга (mobile-app/Assets/Scripts/AR/OverlayManager.cs)
+Отвечает за отображение в Unity.
+Получает текстуру с бэкенда.
+Накладывает на RenderTexture камеры.
+Применяет шейдер (учет освещения через AR Foundation Light Estimation).
+

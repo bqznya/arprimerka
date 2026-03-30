@@ -1,0 +1,224 @@
+# 📋 Пошаговая настройка Unity сцены
+
+## ✅ Предварительные требования
+
+1. **Бэкенд запущен:**
+   ```
+   http://localhost:8000/health → {"status":"ok"}
+   ```
+
+2. **Unity открыт:**
+   - Проект: `C:\projects\ARprimerka\mobile-app`
+   - Все скрипты без ошибок (Console чисто)
+
+---
+
+## 🎯 Шаг 1: Открыть сцену
+
+1. В Project окне: **Assets → Scenes**
+2. Дважды кликнуть на **MainScene.unity**
+
+> Если сцена серая (тусклая) — значит есть ошибки компиляции.  
+> Проверьте: **Window → General → Console** (должно быть чисто)
+
+---
+
+## 🎯 Шаг 2: Проверить Main Camera
+
+1. В Hierarchy выбрать **Main Camera**
+2. В Inspector проверить компонент **ARCameraController**
+
+**Настройки:**
+```
+Capture Interval: 0.5
+Target Width: 640
+Target Height: 480
+Show Debug Info: ✓
+```
+
+> Если компонента нет:  
+> **Add Component → ARCameraController**
+
+---
+
+## 🎯 Шаг 3: Создать GameManager
+
+1. В Hierarchy: **Right-click → Create Empty**
+2. Переименовать в **GameManager**
+3. В Inspector: **Add Component → ApiManager**
+
+**Настройки ApiManager:**
+```
+Base URL: http://localhost:8000
+```
+
+---
+
+## 🎯 Шаг 4: Создать OverlayManager
+
+1. В Hierarchy: **Right-click → Create Empty**
+2. Переименовать в **OverlayManager**
+3. В Inspector: **Add Component → EmbroideryOverlay**
+
+**Настройки EmbroideryOverlay:**
+
+| Поле | Значение |
+|------|----------|
+| Embroidery Texture | `test_embroidery.png` (перетащить из Assets/Textures) |
+| Embroidery Scale | 1.0 |
+| Embroidery Offset | (0, 0) |
+| Camera Controller | перетащить **Main Camera** из Hierarchy |
+| Api Manager | перетащить **GameManager** из Hierarchy |
+
+---
+
+## 🎯 Шаг 5: Создать UI (Canvas)
+
+### 5.1 Создать Canvas
+
+1. В Hierarchy: **Right-click → UI → Canvas**
+2. Переименовать в **UI_Canvas**
+
+### 5.2 Добавить AppInitializer
+
+1. Выбрать **UI_Canvas**
+2. **Add Component → AppInitializer**
+
+**Настройки:**
+```
+Server URL: http://localhost:8000
+Connection Timeout: 5
+```
+
+### 5.3 Создать Loading Panel
+
+1. В Hierarchy: **Right-click UI_Canvas → UI → Panel**
+2. Переименовать в **LoadingPanel**
+3. В Inspector (Image компонент):
+   - Color: `R:0, G:0, B:0, A:200` (полупрозрачный чёрный)
+
+### 5.4 Создать Status Text
+
+1. В Hierarchy: **Right-click LoadingPanel → UI → Text - TextMeshPro**
+   - ИЛИ: **UI → Text** (если TextMeshPro не установлен)
+2. Переименовать в **StatusText**
+3. Настройки Text:
+   - Текст: "Connecting to server..."
+   - Font Size: 24
+   - Color: белый
+   - Alignment: центр
+
+### 5.5 Настроить AppInitializer
+
+В компоненте **AppInitializer** на **UI_Canvas**:
+
+| Поле | Значение |
+|------|----------|
+| Loading Panel | перетащить **LoadingPanel** |
+| Status Text | перетащить **StatusText** |
+
+---
+
+## 🎯 Шаг 6: Проверка перед запуском
+
+### Иерархия должна выглядеть так:
+
+```
+├── Main Camera [ARCameraController]
+├── GameManager [ApiManager]
+├── OverlayManager [EmbroideryOverlay]
+└── UI_Canvas [AppInitializer]
+    └── LoadingPanel
+        └── StatusText
+```
+
+### Проверить ссылки:
+
+1. **OverlayManager → EmbroideryOverlay:**
+   - ✓ Embroidery Texture назначена
+   - ✓ Camera Controller = Main Camera
+   - ✓ Api Manager = GameManager
+
+2. **UI_Canvas → AppInitializer:**
+   - ✓ Loading Panel = LoadingPanel
+   - ✓ Status Text = StatusText
+
+---
+
+## 🎯 Шаг 7: Запуск
+
+1. Нажать **Play** (треугольник вверху Unity)
+2. Проверить Console (Ctrl+Shift+C)
+
+**Ожидаемое поведение:**
+1. Появится чёрный экран с текстом "Connecting to server..."
+2. Через 1-2 секунды: "Connected! Starting AR..."
+3. Экран загрузки исчезнет
+4. В левом верхнем углу: FPS, Resolution, Processing status
+
+---
+
+## 🎯 Шаг 8: Тестирование
+
+### Если есть веб-камера:
+
+1. Навести камеру на себя
+2. В Unity: игра должна захватывать кадр с камеры
+3. Проверить Console:
+   ```
+   Segmentation received. BBox: [x, y, w, h]
+   ```
+
+### Если нет камеры:
+
+1. В Unity: **Edit → Project Settings → Player**
+2. **Resolution and Presentation:**
+   - Default Screen Width: 640
+   - Default Screen Height: 480
+3. Запустить без камеры — проверить, что нет ошибок
+
+---
+
+## ⚠️ Возможные проблемы
+
+### "Server not available"
+
+**Причина:** Бэкенд не запущен
+
+**Решение:**
+```cmd
+cd C:\projects\ARprimerka\backend
+venv\Scripts\activate
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+### Ошибки компиляции
+
+**Проверить:**
+1. **Window → General → Console**
+2. Если есть ошибки — скопировать и исправить
+
+### Texture не назначается
+
+**Решение:**
+1. Убедиться, что `test_embroidery.png` в **Assets/Textures/**
+2. Кликнуть на файл → проверить Inspector (Texture Type: Default)
+3. Перетащить ещё раз в поле Embroidery Texture
+
+### Canvas не виден
+
+**Проверить:**
+1. **Canvas → Canvas** компонент: Render Mode = Screen Space - Overlay
+2. **LoadingPanel** активен (галочка в Hierarchy)
+
+---
+
+## 📚 Ссылки
+
+- **API Docs:** http://localhost:8000/docs
+- **Бэкенд тест:** `cd backend && venv\Scripts\activate && python test_api.py`
+
+---
+
+**Готово!** 🎉  
+После успешного запуска можно собирать APK для Android.

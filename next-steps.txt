@@ -1,0 +1,157 @@
+AR Embroidery - Следующие шаги
+================================
+
+✅ СДЕЛАНО:
+- Бэкенд на FastAPI + MediaPipe сегментация
+- Unity скрипты (ARCameraController, ApiManager, EmbroideryOverlay)
+- Docker + docker-compose
+- Тесты API работают
+
+📁 Структура проекта:
+C:\projects\ARprimerka\
+├── backend/              # FastAPI сервер (Python)
+│   ├── app/
+│   │   ├── main.py       # API эндпоинты
+│   │   └── services/
+│   │       └── segmentation.py  # MediaPipe
+│   ├── venv/             # Виртуальное окружение
+│   ├── requirements.txt
+│   └── test_api.py       # Тесты
+├── mobile-app/           # Unity проект
+│   └── Assets/Scripts/
+│       ├── AR/
+│       ├── Network/
+│       └── AppInitializer.cs
+└── README.md
+
+─────────────────────────────────────────────────────────
+
+🚀 ЗАПУСК ПОСЛЕ ПЕРЕЗАГРУЗКИ:
+
+1. Запустить бэкенд:
+   cd C:\projects\ARprimerka\backend
+   venv\Scripts\activate
+   python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+   Или просто: start-backend.bat
+
+2. Проверить API:
+   http://localhost:8000/docs
+   http://localhost:8000/health
+
+─────────────────────────────────────────────────────────
+
+🎯 СЛЕДУЮЩИЕ ШАГИ (Unity):
+
+1. Открыть Unity Hub → Add → Выбрать папку:
+   C:\projects\ARprimerka\mobile-app\
+
+2. В Unity открыть/создать сцену MainScene.unity
+
+3. Настроить объекты на сцене:
+
+   a) Main Camera:
+      - Добавить скрипт ARCameraController
+      - Capture Interval: 0.5
+      - Target Width: 640
+      - Target Height: 480
+
+   b) Создать GameManager (Empty GameObject):
+      - Добавить скрипт ApiManager
+      - Base URL: http://localhost:8000 (для ПК)
+      - Base URL: http://<IP_ПК>:8000 (для телефона)
+
+   c) Создать OverlayManager (Empty GameObject):
+      - Добавить скрипт EmbroideryOverlay
+      - Embroidery Texture: перетащить PNG вышивки
+      - Camera Controller: Main Camera
+      - Api Manager: GameManager
+
+4. Установить Newtonsoft.Json через Package Manager:
+   Window → Package Manager → + → Add package by name
+   com.unity.nuget.newtonsoft-json (версия 3.2.1)
+
+5. Нажать Play в Unity для теста с веб-камерой
+
+─────────────────────────────────────────────────────────
+
+📱 СБОРКА НА ТЕЛЕФОН (Android):
+
+1. File → Build Settings → Android → Switch Platform
+
+2. Player Settings:
+   - Internet Access: Auto
+   - Camera Usage Description: "AR примерка требует доступ к камере"
+
+3. В ApiManager указать Base URL:
+   http://<IP_вашего_ПК>:8000
+   (IP узнать: ipconfig в cmd)
+
+4. Build And Run → APK
+
+5. На телефоне: установить APK, запустить
+
+─────────────────────────────────────────────────────────
+
+🧪 ТЕСТИРОВАНИЕ:
+
+1. Тест API (без Unity):
+   cd backend
+   venv\Scripts\activate
+   python test_api.py
+
+2. Тест в Unity (Play mode):
+   - Нажать Play в редакторе
+   - Проверить консоль на ошибки
+   - Проверить GUI overlay
+
+3. Тест на телефоне:
+   - Собрать APK
+   - Установить на телефон
+   - Проверить соединение с сервером
+
+─────────────────────────────────────────────────────────
+
+🔧 ВОЗМОЖНЫЕ ПРОБЛЕМЫ:
+
+1. "Server not available" в Unity:
+   - Проверить, запущен ли бэкенд
+   - Для телефона: указать IP компьютера, не localhost
+   - Открыть порт 8000 в брандмауэре Windows
+
+2. Ошибки CORS:
+   - В main.py уже настроен CORS middleware
+   - Проверить allow_origins=["*"]
+
+3. MediaPipe не находит человека:
+   - Нужно хорошее освещение
+   - Человек должен быть в кадре
+   - Фон не должен сливаться с одеждой
+
+─────────────────────────────────────────────────────────
+
+📚 ДОКУМЕНТАЦИЯ:
+- README.md — общая информация
+- mobile-app/README_UNITY.md — настройка Unity сцены
+- http://localhost:8000/docs — API документация (Swagger)
+
+─────────────────────────────────────────────────────────
+
+💡 СОВЕТЫ ДЛЯ ДИПЛОМА:
+
+1. Для главы 2 (Архитектура):
+   - Сохранить схему из README.md
+   - Описать выбор MediaPipe vs YOLO
+
+2. Для главы 3 (Реализация):
+   - Скриншоты Unity сцены
+   - Листинги ключевых скриптов
+
+3. Для главы 4 (Эксперименты):
+   - Замеры FPS (в ARCameraController есть showDebugInfo)
+   - Точность сегментации (IoU метрика)
+   - User testing: 10 человек, оценка 1-5
+
+─────────────────────────────────────────────────────────
+
+Последнее обновление: 30 марта 2026

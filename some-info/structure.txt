@@ -1,0 +1,57 @@
+embroidery-ar-diploma/
+├── 📂 docs/                          # Документация для диплома
+│   ├── thesis/                       # Текст ВКР (главы)
+│   ├── presentations/                # Слайды для защиты
+│   ├── diagrams/                     # UML, блок-схемы архитектуры
+│   └── research/                     # Результаты экспериментов (графики, метрики)
+│
+├── 📂 research/                      # Научная часть и R&D
+│   ├── notebooks/                    # Jupyter: тесты моделей, метрики IoU
+│   ├── datasets/                     # Разметка данных (фото одежды)
+│   └── papers/                       # Обзор статей (VITON, TryOnGAN и др.)
+│
+├── 📂 backend/                       # Python FastAPI сервер
+│   ├── app/
+│   │   ├── main.py                   # Точка входа API
+│   │   ├── api/                      # Роуты (endpoints)
+│   │   ├── core/                     # Конфиги, логгер
+│   │   ├── models/                   # Pydantic схемы
+│   │   └── services/
+│   │       ├── inference.py          # Запуск ML-моделей
+│   │       ├── warp.py               # Геометрические преобразования
+│   │       └── storage.py            # Работа с файлами (S3/Local)
+│   ├── ml_models/                    # Весовые файлы (YOLO, MediaPipe)
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── 📂 mobile-app/                    # Клиентская часть (Unity/AR)
+│   ├── Assets/
+│   │   ├── Scripts/
+│   │   │   ├── AR/                   # AR Foundation контроллеры
+│   │   │   ├── CV/                   # Обработка данных с сервера
+│   │   │   ├── UI/                   # Интерфейс (выбор вышивки)
+│   │   │   └── Network/              # API запросы к бэкенду
+│   │   ├── Models/                   # 3D-модели вышивок (.glb/.gltf)
+│   │   ├── Materials/                # Шейдеры (наложение на ткань)
+│   │   └── Scenes/                   # Сцены Unity
+│   └── Packages/                     # Зависимости (AR Foundation)
+│
+├── 📂 web-demo/                      # Альтернатива (WebAR)
+│   ├── src/
+│   │   ├── components/               # React компоненты
+│   │   ├── utils/                    # TF.js, MediaPipe логики
+│   │   └── App.jsx
+│   └── package.json
+│
+├── 📂 scripts/                       # Утилиты
+│   ├── convert_models.py             # Конвертация ONNX -> TFLite
+│   ├── generate_dataset.py           # Аугментация данных
+│   └── benchmark.py                  # Тесты производительности
+│
+├── 📂 tests/                         # Автотесты
+│   ├── test_api.py                   # Тесты бэкенда
+│   └── test_cv.py                    # Тесты точности CV
+│
+├── 📄 docker-compose.yml             # Оркестрация сервисов
+├── 📄 README.md                      # Инструкция по запуску
+└── 📄 .gitignore
